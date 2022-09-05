@@ -16,6 +16,7 @@ POST /users
     "nickname":"짱구"
 }
 ```
+
 <br>
 
 * Response <br>
