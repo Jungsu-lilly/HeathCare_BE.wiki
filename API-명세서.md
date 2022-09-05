@@ -1,4 +1,3 @@
-# API 명세서 
 <br>
 
 # 1.회원
@@ -97,7 +96,7 @@ SUCCESS {"content-type" : "application/json", "Status Code" : "200"}
 }
 ```
 <br><br>
-## 수정
+## 회원정보 수정
 ```java
 PATCH /users
 ```
@@ -122,6 +121,33 @@ SUCCESS {"content-type" : "application/json", "Status Code" : "200"}
 {
     "id": 19,
     "nickname": "짱아"
+}
+```
+<br><br>
+## 회원탈퇴
+```java
+DELETE /users
+```
+<br>
+
+* Request
+
+```javascript
+{
+    "loginId":"id_123",
+    "pw":"1234"
+}
+```
+<br>
+
+* Response <br>
+
+```
+SUCCESS {"content-type" : "application/json", "Status Code" : "200"}
+```
+```
+{
+    "id": 19
 }
 ```
 
