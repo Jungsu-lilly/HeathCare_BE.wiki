@@ -150,7 +150,7 @@ SUCCESS {"content-type" : "application/json", "Status Code" : "200"}
     "id": 19
 }
 ```
-
+<br><br>
 
 # 2. 게시판
 ## 생성
@@ -314,5 +314,221 @@ SUCCESS {"content-type" : "application/json", "Status Code" : "200"}
     ]
 }
 ```
+<br><br><br>
+# 3. 댓글
+## 댓글 저장
+```java
+POST /board/{boardId}
+```
+<br>
 
+* Request
 
+```javascript
+{
+    "userId":1,
+    "content":"오 정말 좋은 글이네요"
+}
+```
+<br>
+
+* Response <br>
+
+```
+SUCCESS {"content-type" : "application/json", "Status Code" : "200"}
+```
+```
+{
+    "commentId": 20,
+    "content": "오 정말 좋은 글이네요"
+}
+```
+<br><br>
+## 삭제
+```java
+DELETE /board/{boardId}/{commentId}
+```
+<br>
+
+* Request
+
+> none
+<br>
+
+* Response <br>
+
+```
+SUCCESS {"content-type" : "application/json", "Status Code" : "200"}
+```
+```
+{
+    "id": 20
+}
+```
+<br><br>
+## 수정
+```java
+PATCH /board/{boardId}/{commentId}
+```
+<br>
+
+* Request
+
+```javascript
+{
+    "content" : "댓글 수정할게요"
+}
+```
+<br>
+
+* Response <br>
+
+```
+SUCCESS {"content-type" : "application/json", "Status Code" : "200"}
+```
+```
+{
+    "id": 22
+}
+```
+<br><br><br>
+# 4. 운동 로그
+## 운동 저장
+```java
+POST /calendar/{date}
+```
+<br>
+
+* Request
+
+```javascript
+{
+    "userId" : 1,
+    "time" : "30:45",
+    "list" : [
+        {
+            "content":" 벤치프레스",
+            "detailLog":"20kg",
+            "number":"20"
+        },
+        {
+            "content":"데드리프트",
+            "detailLog":"60kg",
+            "number":"15"
+        }
+    ]
+}
+```
+<br>
+
+* Response <br>
+
+```
+SUCCESS {"content-type" : "application/json", "Status Code" : "200"}
+```
+```
+{
+    "userId": 1,
+    "time": "30:45",
+    "list": [
+        {
+            "content": " 벤치프레스",
+            "detailLog": "20kg",
+            "number": 20
+        },
+        {
+            "content": "데드리프트",
+            "detailLog": "60kg",
+            "number": 15
+        }
+    ]
+}
+```
+<br><br>
+
+## day에 따른 하루 운동 기록 조회
+```java
+GET /calendar/{date}/{userId}
+```
+<br>
+
+* Request
+> none
+
+<br>
+
+* Response <br>
+
+```
+SUCCESS {"content-type" : "application/json", "Status Code" : "200"}
+```
+```
+{
+    [
+    {
+        "exerciseLogId": 27,
+        "content": " 벤치프레스",
+        "detailLog": "20kg",
+        "number": 20,
+        "date": 20220905,
+        "time": "30:45"
+    },
+    {
+        "exerciseLogId": 28,
+        "content": "데드리프트",
+        "detailLog": "60kg",
+        "number": 15,
+        "date": 20220905,
+        "time": "30:45"
+    }
+]
+}
+```
+<br><br> 
+
+## 수정
+
+```java
+PATCH /calendar/{exerciseLogId}
+```
+<br>
+* Request
+```javascript
+{
+    "id" : 1,
+    "content" : "벤치프레스 수정",
+    "detailLog": "20kg",
+    "number" : "20",
+    "time" : "30:30",
+    "date" : 20220905
+}
+```
+
+* Response <br>
+
+```
+SUCCESS {"content-type" : "application/json", "Status Code" : "200"}
+```
+```
+{
+    "id" : 1
+}
+```
+
+## 삭제
+
+```java
+DELETE /calendar/{exerciseLogId}
+```
+<br>
+* Request
+> none
+
+<br>
+
+* Response <br>
+
+```
+SUCCESS {"content-type" : "application/json", "Status Code" : "200"}
+```
+<br>
